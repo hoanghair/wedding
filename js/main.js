@@ -23,7 +23,7 @@
   const shortNames = `${lastWord(groom.name)} & ${lastWord(bride.name)}`;
   const guest = (params.get("to") || C.guestDefault || "Quý khách").slice(0, 60);
   const events = C.events || [];
-  const mainEv = events.find((e) => /tiệc/i.test(e.title)) || events[0];
+  const mainEv = events.find((e) => /tiệc|thành hôn/i.test(e.title)) || events[0];
   const gallery = (C.gallery || []).map((g) => (typeof g === "string" ? { src: g, caption: "" } : g));
   const gifts = C.gifts || [];
 
@@ -295,6 +295,7 @@
         <p class="addr">${esc(e.address)}</p>
         <p class="links">
           ${e.map ? `<a class="link" href="${esc(e.map)}" target="_blank" rel="noopener">Chỉ đường</a>` : ""}
+          ${e.phone ? `<a class="link" href="tel:${esc(e.phone.replace(/[^\d+]/g, ""))}">Gọi ${esc(e.phone)}</a>` : ""}
           <a class="link" href="${esc(gcal(`${e.title} · ${groom.name} & ${bride.name}`, d, 3, `${e.place}, ${e.address}`))}" target="_blank" rel="noopener">Lưu lịch</a>
         </p>
       </article>`;

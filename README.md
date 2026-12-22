@@ -35,7 +35,7 @@ Trang dùng 4 font, đều hiển thị đủ dấu tiếng Việt:
 
 | Biến trong `css/style.css` | Font | Dùng cho |
 |---|---|---|
-| `--display` | Playfair | Tiêu đề, tên cô dâu chú rể |
+| `--display` | Cormorant Garamond | Tiêu đề, tên cô dâu chú rể |
 | `--text` | EB Garamond | Chữ thường |
 | `--hand` | Ms Madi | Chữ viết tay: tên khách, chú thích ảnh, chữ điền vào thiệp hồi âm |
 | `--han` | Noto Serif TC | Chỉ tải riêng chữ 囍 |

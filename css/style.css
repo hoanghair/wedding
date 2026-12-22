@@ -3,7 +3,7 @@
    Đổi font: sửa 4 biến --display / --text / --hand / --han
    và dòng <link> Google Fonts trong index.html.
    Các font đã thử, hiển thị đủ dấu tiếng Việt:
-   - Tiêu đề: Playfair, EB Garamond, Noto Serif Display, Cormorant, Newsreader
+   - Tiêu đề: Cormorant Garamond, EB Garamond, Fraunces, Noto Serif Display, Playfair
    - Viết tay: Ms Madi, Allura, Birthstone, Charm, Water Brush, The Nautigal
    ========================================================= */
 :root {
@@ -21,7 +21,7 @@
   --pen: #2b3a60;
   --on-red: #f8efe3;
 
-  --display: "Playfair", "Playfair Display", Georgia, "Times New Roman", serif;
+  --display: "Cormorant Garamond", "EB Garamond", Garamond, "Times New Roman", serif;
   --text: "EB Garamond", Garamond, "Times New Roman", serif;
   --hand: "Ms Madi", "Segoe Script", cursive;
   --han: "Noto Serif TC", "Songti TC", "SimSun", serif;
@@ -49,8 +49,7 @@ a { color: inherit; }
 .num { font-variant-numeric: lining-nums tabular-nums; }
 
 .title {
-  font: italic 300 clamp(40px, 6vw, 58px)/1.05 var(--display);
-  font-variation-settings: "opsz" 900;
+  font: italic 500 clamp(40px, 6vw, 58px)/1.05 var(--display);
   text-align: center;
   margin: 0 auto clamp(40px, 6vw, 72px);
 }
@@ -127,7 +126,7 @@ a { color: inherit; }
 .intro.flip .env-back { transform: rotateY(0deg); visibility: visible; }
 
 .f-sender { position: absolute; left: 7cqw; top: 6.5cqw; color: var(--gold); line-height: 1.35; }
-.f-sender b { display: block; font: italic 300 4cqw/1.2 var(--display); }
+.f-sender b { display: block; font: italic 500 4cqw/1.2 var(--display); }
 .f-sender span { font-size: 2.9cqw; opacity: .8; }
 .stamp { position: absolute; right: 7cqw; top: 6cqw; width: 14cqw; height: 16.8cqw; rotate: 4deg; }
 .stamp::before { content: ""; position: absolute; inset: .6cqw; box-shadow: 0 .3cqw .7cqw rgba(0, 0, 0, .3); }
@@ -163,7 +162,7 @@ a { color: inherit; }
 }
 .intro.open .b-card { transform: translateY(-60%); transition-delay: .4s; }
 .bc-k { font-style: italic; font-size: 3.3cqw; color: var(--ink-soft); }
-.bc-n { font: italic 300 6.4cqw/1.15 var(--display); color: var(--red-ink); margin: .6cqw 0; }
+.bc-n { font: italic 500 6.4cqw/1.15 var(--display); color: var(--red-ink); margin: .6cqw 0; }
 .bc-d { font-size: 3.2cqw; letter-spacing: .08em; color: var(--ink-soft); }
 /* Túi phong bì là hình SVG (hàm pocket() trong main.js). Chỉ phần giấy nhận chạm,
    khe chữ V để chạm xuyên qua tới tấm thiệp. */
@@ -186,7 +185,7 @@ a { color: inherit; }
   transition: opacity .25s, scale .25s;
 }
 .b-seal svg { display: block; width: 100%; }
-.seal-t { font: italic 300 21px var(--display); }
+.seal-t { font: italic 500 21px var(--display); }
 .intro.open .b-seal { opacity: 0; scale: .85; }
 
 /* =========================================================
@@ -222,8 +221,7 @@ a { color: inherit; }
   opacity: calc(1 - var(--h) * 1.5);
 }
 .hero-names {
-  font: italic 300 clamp(56px, 10.5vw, 150px)/.98 var(--display);
-  font-variation-settings: "opsz" 1200;
+  font: italic 500 clamp(56px, 10.5vw, 150px)/.98 var(--display);
   letter-spacing: -.01em;
   text-shadow: 0 2px 30px rgba(0, 0, 0, .25);
 }
@@ -254,16 +252,16 @@ main { position: relative; z-index: 2; box-shadow: 0 -24px 50px rgba(0, 0, 0, .3
 .crest svg { display: block; width: 100%; }
 .crest .hz, .crest .mono { position: absolute; inset: 0; display: grid; place-items: center; }
 .crest .hz { font: 900 54px/1 var(--han); padding-top: 2px; }
-.crest .mono { font: italic 300 40px/1 var(--display); }
+.crest .mono { font: italic 500 40px/1 var(--display); }
 .families { display: grid; grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr); gap: clamp(12px, 4vw, 34px); margin-bottom: 32px; }
 .families .rule { background: var(--hair); }
 .fam p { line-height: 1.45; }
 .fam .who { font-style: italic; color: var(--red-ink); margin-bottom: 4px; }
 .fam .addr { font-size: 15px; font-style: italic; color: var(--ink-soft); margin-top: 6px; }
 .announce { font-style: italic; font-size: 19px; color: var(--ink-soft); margin-bottom: 18px; }
-.c-names .nm { font: italic 300 clamp(34px, 7.2vw, 52px)/1.12 var(--display); font-variation-settings: "opsz" 900; color: var(--red-ink); }
+.c-names .nm { font: italic 500 clamp(34px, 7.2vw, 52px)/1.12 var(--display); color: var(--red-ink); }
 .c-names .role { font-style: italic; font-size: 16px; color: var(--ink-soft); }
-.c-names .amp { font: italic 300 30px/1 var(--display); color: var(--ink-soft); margin: 14px 0 10px; }
+.c-names .amp { font: italic 500 30px/1 var(--display); color: var(--ink-soft); margin: 14px 0 10px; }
 .when { margin-top: 30px; line-height: 1.55; }
 .when b, .venue b { font-weight: 500; }
 .lunar { font-style: italic; color: var(--ink-soft); }
@@ -294,10 +292,10 @@ main { position: relative; z-index: 2; box-shadow: 0 -24px 50px rgba(0, 0, 0, .3
 .person .ph img { width: 100%; height: 100%; object-fit: cover; }
 .person figcaption { opacity: var(--p); transform: translateY(calc(var(--q) * 26px)); }
 .person .lbl { margin-top: 26px; font-style: italic; color: var(--red-ink); }
-.person h3 { font: italic 300 clamp(38px, 4.6vw, 54px)/1.1 var(--display); font-variation-settings: "opsz" 900; }
+.person h3 { font: italic 500 clamp(38px, 4.6vw, 54px)/1.1 var(--display); }
 .person .full { color: var(--ink-soft); }
 .person .bio { max-width: 30ch; margin: 12px auto 0; font-style: italic; color: var(--ink-soft); font-size: 17px; }
-.couple-grid > .amp { font: italic 300 clamp(64px, 8vw, 110px)/1 var(--display); color: var(--red-ink); text-align: center; }
+.couple-grid > .amp { font: italic 500 clamp(64px, 8vw, 110px)/1 var(--display); color: var(--red-ink); text-align: center; }
 
 /* ---------- Chuyện tình ---------- */
 .story { padding-top: 0; }
@@ -317,7 +315,7 @@ main { position: relative; z-index: 2; box-shadow: 0 -24px 50px rgba(0, 0, 0, .3
 .ch-photo img { width: 100%; height: 112%; object-fit: cover; transform: translateY(calc(var(--q) * -8%)); }
 .ch-text { opacity: var(--p); transform: translateY(calc(var(--q) * 56px)); }
 .ch-date { font-style: italic; color: var(--red-ink); }
-.ch-title { font: italic 300 clamp(32px, 4vw, 46px)/1.1 var(--display); font-variation-settings: "opsz" 900; margin: 6px 0 14px; }
+.ch-title { font: italic 500 clamp(32px, 4vw, 46px)/1.1 var(--display); margin: 6px 0 14px; }
 .ch-desc { color: var(--ink-soft); font-size: 19px; max-width: 34ch; }
 
 /* ---------- Album: ảnh in bay xuống chồng lên nhau ---------- */
@@ -351,7 +349,7 @@ main { position: relative; z-index: 2; box-shadow: 0 -24px 50px rgba(0, 0, 0, .3
   transform-origin: 50% 100%;
   transform: perspective(1400px) rotateX(calc(var(--q) * 50deg)) translateY(calc(var(--q) * 50px)) rotate(-1deg);
 }
-.cal-head { font: italic 300 30px/1.1 var(--display); text-align: center; margin-bottom: 18px; }
+.cal-head { font: italic 500 30px/1.1 var(--display); text-align: center; margin-bottom: 18px; }
 .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); text-align: center; row-gap: 4px; }
 .cal-grid .dow { font-style: italic; font-size: 15px; color: var(--ink-soft); padding-bottom: 6px; }
 .cal-grid .d { position: relative; padding: 7px 0; font: 400 17px/1.4 var(--display); font-variant-numeric: lining-nums; }
@@ -360,11 +358,11 @@ main { position: relative; z-index: 2; box-shadow: 0 -24px 50px rgba(0, 0, 0, .3
 .cal-grid .ring path { stroke-width: 3.4; --d: .45; }
 .dinfo { opacity: var(--p); transform: translateY(calc(var(--q) * 50px)); }
 .dinfo .wd { font-style: italic; font-size: 20px; color: var(--red-ink); }
-.dinfo .big { font: 300 clamp(46px, 6.4vw, 76px)/1.02 var(--display); font-variation-settings: "opsz" 900; font-variant-numeric: lining-nums; margin: 6px 0 10px; }
+.dinfo .big { font: 500 clamp(46px, 6.4vw, 76px)/1.02 var(--display); font-variant-numeric: lining-nums; margin: 6px 0 10px; }
 .count { display: flex; margin: 34px 0 26px; perspective: 500px; }
 .count > div { flex: 1; text-align: center; border-left: 1px solid var(--hair); padding: 2px 4px; }
 .count > div:first-child { border-left: 0; }
-.count b { display: block; font: 300 clamp(36px, 5vw, 54px)/1.05 var(--display); font-variant-numeric: lining-nums tabular-nums; }
+.count b { display: block; font: 500 clamp(36px, 5vw, 54px)/1.05 var(--display); font-variant-numeric: lining-nums tabular-nums; }
 .count b.tick { animation: flip .55s var(--ease); }
 @keyframes flip { from { transform: rotateX(-90deg); opacity: .2; } to { transform: none; opacity: 1; } }
 .count span { font-style: italic; font-size: 15px; color: var(--ink-soft); }
@@ -387,8 +385,8 @@ main { position: relative; z-index: 2; box-shadow: 0 -24px 50px rgba(0, 0, 0, .3
 }
 .ev:first-child { border-left: 0; }
 .ev .lbl { font-style: italic; color: var(--red-ink); }
-.ev h3 { font: italic 300 clamp(34px, 4vw, 44px)/1.1 var(--display); font-variation-settings: "opsz" 900; margin: 4px 0 12px; }
-.ev .time { font: 300 clamp(50px, 6vw, 66px)/1 var(--display); font-variant-numeric: lining-nums; }
+.ev h3 { font: italic 500 clamp(34px, 4vw, 44px)/1.1 var(--display); margin: 4px 0 12px; }
+.ev .time { font: 500 clamp(50px, 6vw, 66px)/1 var(--display); font-variant-numeric: lining-nums; }
 .ev .day { font-style: italic; color: var(--ink-soft); margin: 10px 0 16px; }
 .ev .place { font-weight: 500; }
 .ev .addr { font-size: 16px; color: var(--ink-soft); max-width: 30ch; margin: 2px auto 10px; }
@@ -406,7 +404,7 @@ main { position: relative; z-index: 2; box-shadow: 0 -24px 50px rgba(0, 0, 0, .3
   opacity: var(--p);
 }
 .gift-top { min-height: 44cqw; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 18px; }
-.gift-label { font: italic 300 30px/1.2 var(--display); font-variation-settings: "opsz" 900; text-align: center; }
+.gift-label { font: italic 500 30px/1.2 var(--display); text-align: center; }
 .gift-hint { margin-top: 14px; font-style: italic; font-size: 16px; color: var(--ink-soft); }
 .genv { position: relative; width: 100%; aspect-ratio: 1.55; container-type: inline-size; perspective: 900px; cursor: pointer; border-radius: 1.2cqw; }
 .genv:focus-visible { outline: 2px solid var(--pen); outline-offset: 6px; }
@@ -425,7 +423,7 @@ main { position: relative; z-index: 2; box-shadow: 0 -24px 50px rgba(0, 0, 0, .3
 .g-qr img { width: 100%; height: 100%; object-fit: contain; }
 .g-info p { line-height: 1.3; }
 .g-bank { font-size: 4.6cqw; font-style: italic; color: var(--ink-soft); }
-.g-acc { font: 400 6.4cqw/1.25 var(--display); font-variant-numeric: lining-nums; margin: 1cqw 0; overflow-wrap: anywhere; }
+.g-acc { font: 400 5.6cqw/1.25 var(--display); font-variant-numeric: lining-nums; margin: 1cqw 0; white-space: nowrap; letter-spacing: -.01em; }
 .g-holder { font-size: 3.9cqw; color: var(--ink-soft); overflow-wrap: anywhere; }
 .g-copy { margin-top: 2.4cqw; min-height: 32px; font-size: 4.3cqw; font-style: italic; color: var(--red-ink); text-decoration: underline; text-underline-offset: 3px; text-align: left; }
 .g-pocket .hz { position: absolute; left: 0; right: 0; bottom: 7cqw; text-align: center; font: 900 12cqw/1 var(--han); color: var(--gold); }
