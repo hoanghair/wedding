@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#8a1c1f">
+  <title>Thiệp cưới</title>
+  <meta name="description" content="Trân trọng kính mời bạn tới dự lễ cưới của chúng tôi">
+  <meta property="og:title" content="Thiệp cưới">
+  <meta property="og:image" content="images/hero.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,opsz,wght@0,5..1200,300..600;1,5..1200,300..600&family=EB+Garamond:ital,wght@0,400..600;1,400..600&family=Ms+Madi&display=swap" rel="stylesheet">
+  <!-- Chỉ tải riêng chữ 囍 -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@900&text=%E5%9B%8D&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="locked">
+
+  <!-- ===== Phong bì: mặt trước ghi tên khách, lật lại rồi mở ===== -->
+  <div class="intro" id="intro" role="button" tabindex="0" aria-label="Mở thiệp cưới">
+    <div class="env">
+      <div class="env-shadow"></div>
+      <div class="face env-front">
+        <div class="f-sender" id="fSender"></div>
+        <div class="stamp"><div class="stamp-paper"></div><div class="stamp-img" id="stampImg"></div></div>
+        <div class="f-postmark" id="fPostmark"></div>
+        <div class="f-address">
+          <p class="f-label">Kính gửi</p>
+          <p class="f-name" id="fName"></p>
+        </div>
+      </div>
+      <div class="face env-back">
+        <div class="b-inside"></div>
+        <div class="b-card" id="bCard"></div>
+        <div class="b-pocket"></div>
+        <div class="b-flap"></div>
+        <div class="b-seal" id="bSeal"></div>
+      </div>
+    </div>
+    <p class="intro-hint">Chạm vào phong bì để mở thiệp</p>
+  </div>
+
+  <!-- ===== Ảnh bìa ===== -->
+  <section class="hero" id="hero">
+    <div class="hero-stage">
+      <div class="hero-photo" id="heroPhoto"></div>
+      <div class="hero-shade"></div>
+      <div class="hero-type">
+        <h1 class="hero-names" id="heroNames"></h1>
+        <p class="hero-when" id="heroWhen"></p>
+      </div>
+      <div class="hero-dim"></div>
+    </div>
+  </section>
+
+  <main>
+    <!-- Thiệp mời -->
+    <section class="band red invite" id="invite">
+      <div class="card-lift" data-p>
+        <article class="paper card" id="card"></article>
+      </div>
+    </section>
+
+    <!-- Cô dâu & chú rể -->
+    <section class="band white" id="couple">
+      <h2 class="title">Cô dâu &amp; chú rể</h2>
+      <div class="couple-grid" id="coupleGrid"></div>
+    </section>
+
+    <!-- Chuyện tình -->
+    <section class="band white story" id="story">
+      <h2 class="title">Chuyện của chúng mình</h2>
+      <div class="chapters" id="chapters"></div>
+    </section>
+
+    <!-- Album -->
+    <section class="red album" id="album">
+      <div class="album-sticky">
+        <h2 class="title">Những khoảnh khắc</h2>
+        <div class="pile" id="pile"></div>
+        <p class="album-foot"><span id="albumCount"></span> · <span id="albumHint">cuộn để xem tiếp, chạm vào ảnh để phóng to</span></p>
+      </div>
+    </section>
+
+    <!-- Ngày cưới -->
+    <section class="band white" id="date">
+      <h2 class="title">Ngày cưới</h2>
+      <div class="date-grid">
+        <div class="paper cal" id="cal" data-p></div>
+        <div class="dinfo" id="dinfo" data-p></div>
+      </div>
+    </section>
+
+    <!-- Lễ cưới -->
+    <section class="band white events" id="events">
+      <h2 class="title">Lễ cưới</h2>
+      <div class="events-grid" id="eventsGrid"></div>
+    </section>
+
+    <!-- Mừng cưới -->
+    <section class="band white gifts" id="gifts">
+      <h2 class="title">Mừng cưới</h2>
+      <p class="sub">Cảm ơn tình cảm bạn dành cho chúng mình.</p>
+      <div class="gifts-row" id="giftsRow"></div>
+    </section>
+
+    <!-- Hồi âm -->
+    <section class="band red" id="rsvp">
+      <form class="paper reply" id="rsvpForm" data-p>
+        <h2 class="title">Hồi âm</h2>
+        <p class="note" id="rsvpNote"></p>
+        <label class="field"><span>Tên của bạn</span><input id="f-name" name="name" required autocomplete="name" spellcheck="false"></label>
+        <fieldset class="choices">
+          <legend class="sr">Bạn sẽ đến chứ?</legend>
+          <label><input type="radio" id="f-yes" name="attend" value="yes" checked><span>Sẽ đến chung vui</span></label>
+          <label><input type="radio" id="f-no" name="attend" value="no"><span>Rất tiếc, không đến được</span></label>
+        </fieldset>
+        <label class="field"><span>Số người</span>
+          <select id="f-guests" name="guests"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+        </label>
+        <label class="field"><span>Điện thoại</span><input id="f-phone" name="phone" type="tel" autocomplete="tel"></label>
+        <label class="lined"><span>Lời nhắn</span><textarea id="f-msg" name="message" rows="3" spellcheck="false"></textarea></label>
+        <button class="send" type="submit">Gửi hồi âm</button>
+        <p class="done" id="rsvpDone" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- Lời cảm ơn -->
+    <footer class="band red outro" id="outro" data-p>
+      <figure class="keep" id="outroPhoto"></figure>
+      <p class="outro-text" id="outroText"></p>
+      <p class="signature" id="signature"></p>
+      <p class="outro-date" id="outroDate"></p>
+    </footer>
+  </main>
+
+  <!-- Xem ảnh lớn -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <figure><img alt=""><figcaption></figcaption></figure>
+    <button class="lb-btn lb-close" aria-label="Đóng">×</button>
+    <button class="lb-btn lb-prev" aria-label="Ảnh trước">‹</button>
+    <button class="lb-btn lb-next" aria-label="Ảnh sau">›</button>
+  </div>
+
+  <button class="music" id="musicBtn" aria-label="Bật/tắt nhạc" hidden><i></i><i></i><i></i></button>
+  <audio id="music" loop preload="none"></audio>
+
+  <script src="config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
