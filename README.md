@@ -19,7 +19,7 @@ Mọi nội dung đều nằm trong [config.js](config.js):
 | `doubleHappiness` | `true`: chữ Hỷ 囍 trên thiệp mời và phong bì mừng cưới; `false`: thiệp mời in chữ cái đầu tên, phong bì để trơn |
 | `hero`, `stamp` | Ảnh bìa; ảnh trên con tem (để trống thì dùng ảnh bìa) |
 | `story` | Các mốc chuyện tình |
-| `gallery` | Ảnh album, mỗi ảnh có `caption` là dòng viết tay dưới ảnh. Thêm/bớt tuỳ ý |
+| `gallery` | Ảnh album, mỗi dòng một ảnh, thêm/bớt tuỳ ý. Muốn có dòng viết tay dưới ảnh thì viết `{ src: "...", caption: "..." }` |
 | `events` | Các lễ: giờ, địa điểm, link bản đồ |
 | `gifts` | Phong bì mừng cưới: ngân hàng, số tài khoản, QR. Để `[]` thì ẩn cả phần này |
 | `music` | File nhạc nền. Không có file thì nút nhạc tự ẩn |

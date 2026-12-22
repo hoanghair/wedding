@@ -41,21 +41,22 @@ window.WEDDING = {
   stamp: "",                    // ảnh trên con tem phong bì; để trống = dùng ảnh bìa
 
   story: [
-    { date: "Tháng 09, 2021", title: "Lần đầu gặp gỡ", text: "Một chiều mưa ở quán cà phê nhỏ, hai người lạ ngồi chung bàn vì hết chỗ.", image: "images/story-1.jpg" },
-    { date: "Tháng 02, 2022", title: "Buổi hẹn đầu tiên", text: "Bộ phim chẳng ai nhớ nội dung, chỉ nhớ đã nói chuyện tới tận khuya.", image: "images/story-2.jpg" },
-    { date: "Tháng 12, 2025", title: "Lời cầu hôn", text: "Đà Lạt se lạnh, anh hỏi và em gật đầu.", image: "images/story-3.jpg" },
+    { date: "Tháng 12, 2025", title: "Lần đầu gặp gỡ", text: "Bạn bè rủ đi giao lưu cầu lông, và buổi hôm ấy lại do em tổ chức. Từ đó là những lần anh đón đưa em đi chơi cầu.", image: "images/story-1.jpg" },
+    { date: "Tháng 04, 2026", title: "Buổi hẹn đầu tiên", text: "Sau một thời gian đi cầu cùng nhau, buổi hẹn hò chính thức đầu tiên là bữa trưa ở một nhà hàng Nhật bên Hồ Tây, nhìn ra mặt hồ rất đẹp.", image: "images/story-2.jpg" },
+    { date: "Tháng .., 2026", title: "Lời cầu hôn", text: "...", image: "images/story-3.jpg" },
   ],
 
-  // Album: ảnh in rơi xuống chồng lên nhau khi cuộn. caption = dòng viết tay dưới ảnh
+  // Album: ảnh in rơi xuống chồng lên nhau khi cuộn. Mỗi dòng một ảnh, thêm bớt tuỳ ý.
+  // Muốn có dòng viết tay dưới ảnh nào thì viết: { src: "images/gallery-1.jpg", caption: "Hà Nội, 2026" },
   gallery: [
-    { src: "images/gallery-1.jpg", caption: "Sài Gòn, 2021" },
-    { src: "images/gallery-2.jpg", caption: "Hội An" },
-    { src: "images/gallery-3.jpg", caption: "Mùa thu Hà Nội" },
-    { src: "images/gallery-4.jpg", caption: "Đà Lạt, 12.2025" },
-    { src: "images/gallery-5.jpg", caption: "Biển Phú Quốc" },
-    { src: "images/gallery-6.jpg", caption: "Nhà mình" },
-    { src: "images/gallery-7.jpg", caption: "Ngày chụp ảnh cưới" },
-    { src: "images/gallery-8.jpg", caption: "Hẹn gặp bạn nhé!" },
+    "images/gallery-1.jpg",
+    "images/gallery-2.jpg",
+    "images/gallery-3.jpg",
+    "images/gallery-4.jpg",
+    "images/gallery-5.jpg",
+    "images/gallery-6.jpg",
+    "images/gallery-7.jpg",
+    "images/gallery-8.jpg",
   ],
 
   // Lễ có chữ "Tiệc" hoặc "Thành Hôn" là lễ chính: địa điểm của lễ này in trong thiệp
