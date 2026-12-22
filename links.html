@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Tạo link mời khách</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair:ital,opsz,wght@1,5..1200,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --red: #8a1c1f; --red-deep: #6c1517; --gold: #b8954f;
+      --paper: #fbfaf7; --card: #fff; --ink: #221a18; --soft: #6c615c; --hair: #e3dcd3;
+      --ok: #2f6b3f; --ok-bg: #eef5ef;
+      --text: "EB Garamond", Garamond, "Times New Roman", serif;
+      --display: "Playfair", Georgia, serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+    body { background: var(--paper); color: var(--ink); font: 400 17px/1.5 var(--text); padding: 32px 16px 80px; }
+    main { max-width: 760px; margin: 0 auto; }
+    h1 { font: italic 400 34px/1.2 var(--display); color: var(--red); }
+    .sub { color: var(--soft); margin: 6px 0 28px; }
+    section { background: var(--card); border: 1px solid var(--hair); border-radius: 10px; padding: 20px; margin-bottom: 20px; }
+    h2 { font-size: 15px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); margin-bottom: 12px; }
+    label { display: block; font-weight: 500; margin: 14px 0 6px; }
+    label:first-of-type { margin-top: 0; }
+    .hint { font-size: 14px; color: var(--soft); margin-top: 4px; }
+    textarea, input[type=text], input[type=url] {
+      width: 100%; font: inherit; color: inherit; background: var(--paper);
+      border: 1px solid var(--hair); border-radius: 6px; padding: 10px 12px;
+    }
+    textarea { resize: vertical; }
+    textarea:focus, input:focus { outline: 2px solid var(--gold); outline-offset: 1px; border-color: transparent; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
+    button {
+      font: 500 16px/1 var(--text); cursor: pointer; border-radius: 6px; padding: 10px 16px;
+      border: 1px solid var(--red); background: var(--red); color: #fff;
+    }
+    button:hover { background: var(--red-deep); }
+    button.ghost { background: transparent; color: var(--red); }
+    button.ghost:hover { background: #f6eceb; }
+    button.small { padding: 7px 12px; font-size: 15px; }
+    .radio { display: flex; gap: 18px; flex-wrap: wrap; }
+    .radio label { display: flex; gap: 6px; align-items: center; margin: 0; font-weight: 400; }
+
+    .bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+    .progress { font-weight: 500; }
+    .progress b { color: var(--ok); }
+    .meter { height: 6px; background: var(--hair); border-radius: 3px; overflow: hidden; margin-bottom: 14px; }
+    .meter i { display: block; height: 100%; background: var(--ok); width: 0; transition: width .3s; }
+    .tabs { display: flex; gap: 4px; }
+    .tabs button { background: transparent; color: var(--soft); border-color: var(--hair); padding: 7px 12px; font-size: 15px; }
+    .tabs button[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .search { margin-bottom: 12px; }
+
+    ol { list-style: none; }
+    li { display: grid; grid-template-columns: 28px 1fr auto; gap: 4px 12px; align-items: center; padding: 12px 4px; border-top: 1px solid var(--hair); }
+    li.done { background: var(--ok-bg); }
+    li input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--ok); cursor: pointer; }
+    .name { font-weight: 600; font-size: 18px; overflow-wrap: anywhere; }
+    .when { font-weight: 400; font-size: 14px; color: var(--ok); margin-left: 6px; }
+    .link { grid-column: 2; font-size: 14px; color: var(--soft); overflow-wrap: anywhere; }
+    .link a { color: inherit; }
+    .acts { grid-column: 3; grid-row: 1 / span 2; display: flex; gap: 6px; }
+    .acts .del { border-color: transparent; background: transparent; color: var(--soft); padding: 7px 8px; }
+    .acts .del:hover { color: var(--red); background: #f6eceb; }
+    .empty { color: var(--soft); text-align: center; padding: 24px 0 8px; }
+    @media (max-width: 560px) {
+      li { grid-template-columns: 28px 1fr; }
+      .acts { grid-column: 2; grid-row: auto; margin-top: 6px; }
+    }
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0;
+      background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 6px; transition: .25s; pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Tạo link mời khách</h1>
+  <p class="sub">Mỗi khách một link riêng, thiệp sẽ ghi đúng tên người đó trên phong bì. Danh sách và trạng thái đã gửi được lưu ngay trên trình duyệt này.</p>
+
+  <section>
+    <h2>1 · Danh sách khách</h2>
+    <label for="names">Tên khách mời, mỗi dòng một người</label>
+    <textarea id="names" rows="7" placeholder="Anh Tuấn &amp; chị Lan&#10;Cô Hạnh và gia đình&#10;Bạn Minh"></textarea>
+    <p class="hint">Tên trùng sẽ được bỏ qua. Bấm tạo nhiều lần không mất trạng thái của khách đã có. Tối đa 60 ký tự mỗi tên.</p>
+    <div class="row">
+      <button id="render">Tạo link</button>
+      <button class="ghost" id="clear">Xoá toàn bộ danh sách</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>2 · Cách sao chép</h2>
+    <label for="base">Địa chỉ thiệp</label>
+    <input type="url" id="base" spellcheck="false">
+    <div class="row radio" role="radiogroup" aria-label="Nội dung sao chép">
+      <label><input type="radio" name="mode" value="msg" checked> Lời mời kèm link</label>
+      <label><input type="radio" name="mode" value="link"> Chỉ link</label>
+    </div>
+    <label for="tpl">Lời mời</label>
+    <textarea id="tpl" rows="3"></textarea>
+    <p class="hint"><code>{ten}</code> được thay bằng tên khách, <code>{link}</code> bằng link thiệp.</p>
+  </section>
+
+  <section>
+    <div class="bar">
+      <span class="progress" id="progress"></span>
+      <div class="tabs" role="group" aria-label="Lọc">
+        <button data-f="all" aria-pressed="true">Tất cả</button>
+        <button data-f="todo" aria-pressed="false">Chưa gửi</button>
+        <button data-f="done" aria-pressed="false">Đã gửi</button>
+      </div>
+    </div>
+    <div class="meter"><i id="meter"></i></div>
+    <input type="text" class="search" id="q" placeholder="Tìm tên…">
+    <ol id="list"></ol>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const KEY = "wedding.links.v1";
+  const $ = (s) => document.querySelector(s);
+  const esc = (s = "") => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const norm = (s) => s.trim().replace(/\s+/g, " ");
+  const keyOf = (s) => norm(s).toLocaleLowerCase("vi");
+
+  const defBase = new URL("./", location.href).href;
+  const defTpl = "Trân trọng kính mời {ten} đến dự lễ cưới của chúng mình. Thiệp mời ở đây nhé: {link}";
+  let st = { guests: [], base: defBase, tpl: defTpl, mode: "msg" };
+  try { st = { ...st, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch {}
+  let filter = "all";
+  const save = () => localStorage.setItem(KEY, JSON.stringify(st));
+
+  const linkOf = (name) => {
+    let u;
+    try { u = new URL(st.base || defBase, location.href); } catch { u = new URL(defBase); }
+    u.searchParams.set("to", name);
+    return u.href;
+  };
+  const textOf = (g) => st.mode === "link" ? linkOf(g.name)
+    : st.tpl.replaceAll("{ten}", g.name).replaceAll("{link}", linkOf(g.name));
+  const fmt = (t) => new Date(t).toLocaleString("vi-VN", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" });
+
+  const toast = (msg) => {
+    const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("show"), 1800);
+  };
+  async function copy(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch {}
+    const ta = Object.assign(document.createElement("textarea"), { value: text });
+    ta.style.cssText = "position:fixed;opacity:0"; document.body.append(ta); ta.select();
+    const ok = document.execCommand("copy"); ta.remove(); return ok;
+  }
+
+  function draw() {
+    const total = st.guests.length, done = st.guests.filter((g) => g.copied).length;
+    $("#progress").innerHTML = total ? `Đã gửi <b>${done}</b> / ${total} khách` : "Chưa có khách nào";
+    $("#meter").style.width = total ? (done / total) * 100 + "%" : 0;
+    const q = keyOf($("#q").value);
+    const rows = st.guests
+      .map((g, i) => ({ g, i }))
+      .filter(({ g }) => (filter === "all" || (filter === "done") === !!g.copied) && (!q || keyOf(g.name).includes(q)));
+    $("#list").innerHTML = rows.length ? rows.map(({ g, i }) => `
+      <li class="${g.copied ? "done" : ""}" data-i="${i}">
+        <input type="checkbox" ${g.copied ? "checked" : ""} aria-label="Đánh dấu đã gửi cho ${esc(g.name)}">
+        <span class="name">${esc(g.name)}${g.copied ? `<span class="when">đã copy ${fmt(g.copied)}</span>` : ""}</span>
+        <span class="link"><a href="${esc(linkOf(g.name))}" target="_blank" rel="noopener">${esc(decodeURIComponent(linkOf(g.name).replace(/\+/g, " ")))}</a></span>
+        <span class="acts">
+          <button class="small ${g.copied ? "ghost" : ""}" data-act="copy">${g.copied ? "Copy lại" : "Copy"}</button>
+          <button class="small del" data-act="del" aria-label="Xoá ${esc(g.name)}" title="Xoá">✕</button>
+        </span>
+      </li>`).join("")
+      : `<li class="empty" style="display:block">${total ? "Không có khách nào khớp." : "Nhập tên ở bước 1 rồi bấm Tạo link."}</li>`;
+  }
+
+  $("#render").onclick = () => {
+    const have = new Set(st.guests.map((g) => keyOf(g.name)));
+    let added = 0;
+    for (const line of $("#names").value.split(/\r?\n/)) {
+      const name = norm(line).slice(0, 60);
+      if (!name || have.has(keyOf(name))) continue;
+      have.add(keyOf(name)); st.guests.push({ name, copied: null }); added++;
+    }
+    $("#names").value = ""; save(); draw();
+    toast(added ? `Đã thêm ${added} khách` : "Không có tên mới");
+  };
+  $("#clear").onclick = () => {
+    if (!st.guests.length || !confirm(`Xoá cả ${st.guests.length} khách và trạng thái đã gửi?`)) return;
+    st.guests = []; save(); draw();
+  };
+
+  $("#list").addEventListener("click", async (e) => {
+    const li = e.target.closest("li[data-i]"); if (!li) return;
+    const g = st.guests[+li.dataset.i];
+    if (e.target.type === "checkbox") { g.copied = e.target.checked ? Date.now() : null; save(); draw(); return; }
+    const act = e.target.closest("[data-act]")?.dataset.act;
+    if (act === "copy") {
+      if (!(await copy(textOf(g)))) return toast("Không copy được, hãy giữ vào link để sao chép");
+      g.copied = Date.now(); save(); draw(); toast(`Đã copy cho ${g.name}`);
+    } else if (act === "del" && confirm(`Xoá ${g.name} khỏi danh sách?`)) {
+      st.guests.splice(+li.dataset.i, 1); save(); draw();
+    }
+  });
+
+  document.querySelectorAll(".tabs button").forEach((b) => b.onclick = () => {
+    filter = b.dataset.f;
+    document.querySelectorAll(".tabs button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+    draw();
+  });
+  $("#q").oninput = draw;
+
+  $("#base").value = st.base; $("#tpl").value = st.tpl;
+  document.querySelector(`input[name=mode][value=${st.mode}]`).checked = true;
+  $("#base").oninput = (e) => { st.base = e.target.value.trim() || defBase; save(); draw(); };
+  $("#tpl").oninput = (e) => { st.tpl = e.target.value || defTpl; save(); };
+  document.querySelectorAll("input[name=mode]").forEach((r) => r.onchange = () => { st.mode = r.value; save(); });
+
+  draw();
+})();
+</script>
+</body>
+</html>

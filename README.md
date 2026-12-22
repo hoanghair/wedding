@@ -61,7 +61,14 @@ Máy nào bật chế độ giảm chuyển động (Reduce motion): chạm phon
 
 ## Mời đích danh từng khách
 Thêm `?to=` vào link: `https://ten-mien-cua-ban/?to=Anh%20Tuấn%20và%20gia%20đình`
-→ phong bì ghi “Kính gửi **Anh Tuấn và gia đình**”, trong thiệp ghi “Trân trọng kính mời **Anh Tuấn và gia đình**” (tối đa 60 ký tự).
+→ phong bì ghi “Kính gửi **Anh Tuấn và gia đình**”, trong thiệp ghi “Trân trọng kính mời **Anh Tuấn và gia đình**” (tối đa 60 ký tự). Ô “Tên của bạn” trong form hồi âm cũng được điền sẵn tên này.
+
+**Tạo link hàng loạt:** mở `links.html` (ví dụ `https://ten-mien-cua-ban/links.html`):
+1. Dán danh sách khách, mỗi dòng một tên, rồi bấm **Tạo link**. Có thể thêm khách nhiều lần; tên trùng được bỏ qua.
+2. Chọn copy **lời mời kèm link** (sửa được câu chữ, `{ten}` và `{link}` tự thay) hoặc **chỉ link**.
+3. Bấm **Copy** ở từng khách để dán vào Zalo hoặc Messenger. Khách được đánh dấu *đã copy* kèm giờ; tick hoặc bỏ tick bằng tay nếu cần. Lọc *Chưa gửi* để xem còn ai.
+
+Danh sách lưu trong trình duyệt đang dùng (localStorage), không gửi lên đâu cả: đổi máy hoặc trình duyệt sẽ không thấy, xoá dữ liệu duyệt web sẽ mất. Trang này không có mật khẩu, nhưng cũng không chứa gì của khách vì danh sách chỉ nằm trên máy bạn.
 
 Các tham số khác: `?skip` (bỏ qua phong bì), `?edit` (chế độ thay ảnh).
 

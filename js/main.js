@@ -196,6 +196,8 @@
   $("#stampImg").innerHTML = imgTag("stamp", C.stamp || C.hero, "Con tem", { kind: "hero", eager: true, fallback: C.stamp ? "" : "hero" });
   if (C.city) $("#fPostmark").innerHTML = postmark(C.city, dots);
   $("#fName").textContent = guest;
+  // Link riêng (?to=): điền sẵn tên khách vào form hồi âm, khách vẫn sửa được
+  if (params.get("to")) $("#f-name").defaultValue = guest;
   $("#bCard").innerHTML = `<p class="bc-k">Thiệp mời</p><p class="bc-n">${esc(groom.name)} &amp; ${esc(bride.name)}</p><p class="bc-d num">${dots}</p>`;
   $(".b-pocket").innerHTML = pocket(420, 280, 0.55, 0.57);
   $("#bSeal").innerHTML = sealSVG(`${lastWord(groom.name)[0] || ""}&${lastWord(bride.name)[0] || ""}`, "sealG");
