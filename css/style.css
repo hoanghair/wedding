@@ -26,7 +26,7 @@
   --hand: "Ms Madi", "Segoe Script", cursive;
   --han: "Noto Serif TC", "Songti TC", "SimSun", serif;
 
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .18 0 0 0 0 .15 0 0 0 .6 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain: url("../images/grain.png"); /* vân giấy vẽ sẵn: SVG có bộ lọc nhiễu làm nháy khi phong bì xoay trên điện thoại */
   --liner: repeating-linear-gradient(45deg, rgba(143, 29, 33, .22) 0 1px, transparent 1px 9px),
            repeating-linear-gradient(-45deg, rgba(143, 29, 33, .22) 0 1px, transparent 1px 9px), #f8f3ea;
   --ease: cubic-bezier(.2, .8, .2, 1);
@@ -110,11 +110,14 @@ a { color: inherit; }
 .intro.flip .env-shadow { animation: shadowFlip .8s ease-in-out; }
 @keyframes shadowFlip { 50% { transform: scaleX(.35); opacity: .6; } }
 
-/* Hai mặt phong bì đổi chỗ ở giữa cú lật nhờ visibility (trễ .4s, đúng nửa thời gian lật). */
+/* Hai mặt phong bì đổi chỗ ở giữa cú lật nhờ visibility (trễ .4s, đúng nửa thời gian lật).
+   Đường cong phải đối xứng: nửa thời gian = đúng 90°, lúc phong bì đứng nghiêng nên không thấy chỗ đổi mặt.
+   Đường cong lệch làm có vài khung cả hai mặt cùng ẩn, phong bì chớp mất. */
 .face {
   position: absolute; inset: 0;
   border-radius: 1.2cqw;
-  transition: transform .8s cubic-bezier(.6, .05, .3, 1), visibility 0s linear .4s;
+  transition: transform .8s cubic-bezier(.65, 0, .35, 1), visibility 0s linear .4s;
+  will-change: transform;
 }
 .env-front {
   backface-visibility: hidden; -webkit-backface-visibility: hidden;
@@ -159,6 +162,7 @@ a { color: inherit; }
   padding: 5.5cqw 5cqw;
   text-align: center; color: var(--ink);
   transition: transform .9s var(--ease);
+  will-change: transform;
 }
 .intro.open .b-card { transform: translateY(-60%); transition-delay: .4s; }
 .bc-k { font-style: italic; font-size: 3.3cqw; color: var(--ink-soft); }
@@ -176,13 +180,16 @@ a { color: inherit; }
   transform-origin: 50% 0;
   clip-path: polygon(0 0, 100% 0, 50% 100%);
   background: var(--grain), linear-gradient(180deg, #a3292c, #8e1e21);
-  transition: transform .6s cubic-bezier(.5, 0, .3, 1), z-index 0s linear .3s, background 0s linear .3s;
+  /* Nắp đổi sang mặt lót ở .3s = đúng lúc đứng thẳng 90° nhờ đường cong đối xứng, nên không thấy chớp */
+  transition: transform .6s cubic-bezier(.65, 0, .35, 1), z-index 0s linear .3s, background 0s linear .3s;
+  will-change: transform;
 }
 .intro.open .b-flap { transform: rotateX(180deg); z-index: 1; background: var(--liner); }
 .b-seal {
   left: 50%; top: 58%; z-index: 5; width: 17cqw; aspect-ratio: 1;
   translate: -50% -50%;
   transition: opacity .25s, scale .25s;
+  will-change: opacity, scale;
 }
 .b-seal svg { display: block; width: 100%; }
 .seal-t { font: italic 500 21px var(--display); }
@@ -402,6 +409,7 @@ main { position: relative; z-index: 2; box-shadow: 0 -24px 50px rgba(0, 0, 0, .3
   transform-origin: 50% 100%;
   transform: perspective(1200px) rotateX(calc(var(--q) * 50deg)) translateY(calc(var(--q) * 60px));
   opacity: var(--p);
+  will-change: transform, opacity; /* nghiêng theo cuộn: giữ sẵn một lớp, không vẽ lại mỗi khung */
 }
 .gift-top { min-height: 44cqw; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 18px; }
 .gift-label { font: italic 500 30px/1.2 var(--display); text-align: center; }
@@ -417,6 +425,7 @@ main { position: relative; z-index: 2; box-shadow: 0 -24px 50px rgba(0, 0, 0, .3
   background: var(--grain), var(--paper); color: var(--ink); text-align: left;
   box-shadow: 0 0 0 1px rgba(70, 40, 30, .08), 0 12px 24px -14px rgba(60, 20, 10, .45);
   transition: transform .8s var(--ease);
+  will-change: transform;
 }
 .genv.open .g-card { transform: translateY(-78%); transition-delay: .4s; }
 .g-qr { aspect-ratio: 1; background: #fff; }
@@ -432,7 +441,8 @@ main { position: relative; z-index: 2; box-shadow: 0 -24px 50px rgba(0, 0, 0, .3
   transform-origin: 50% 0;
   clip-path: polygon(0 0, 100% 0, 50% 100%);
   background: var(--grain), linear-gradient(#a42a2d, #8f1f22);
-  transition: transform .6s cubic-bezier(.5, 0, .3, 1), z-index 0s linear .3s, background 0s linear .3s;
+  transition: transform .6s cubic-bezier(.65, 0, .35, 1), z-index 0s linear .3s, background 0s linear .3s;
+  will-change: transform;
 }
 .genv.open .g-flap { transform: rotateX(180deg); z-index: 1; background: var(--liner); }
 

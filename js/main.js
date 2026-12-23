@@ -173,7 +173,7 @@
   // Túi phong bì (phần có khe chữ V) vẽ bằng SVG, không dùng clip-path: khi thiệp đang trượt ra,
   // Chrome có lúc bỏ qua clip-path của túi nằm đè lên, làm túi che kín thiệp.
   // viewBox xấp xỉ kích thước thật (px) để hạt giấy to bằng hạt giấy --grain trong CSS.
-  const GRAIN = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .18 0 0 0 0 .15 0 0 0 .6 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E";
+  const GRAIN = "images/grain.png"; // vân giấy: ảnh PNG vẽ sẵn, không bắt trình duyệt tính lại bộ lọc nhiễu khi phong bì chuyển động
   document.body.insertAdjacentHTML("beforeend", `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
     <linearGradient id="pocketFill" x1=".45" y1="0" x2=".55" y2="1"><stop offset="0" stop-color="#9d2629"/><stop offset="1" stop-color="#851a1d"/></linearGradient>
     <pattern id="paperGrain" width="220" height="220" patternUnits="userSpaceOnUse"><image href="${GRAIN}" width="220" height="220"/></pattern></defs></svg>`);
